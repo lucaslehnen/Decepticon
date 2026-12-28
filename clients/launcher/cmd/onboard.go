@@ -1340,11 +1340,11 @@ func onboardingInstallationSecrets(existing map[string]string) (config.Installat
 	return secrets, nil
 }
 
-// onboardingTelemetryChoice defaults fresh installs to basic telemetry,
-// preserves opt-outs, and treats legacy research as basic.
+// onboardingTelemetryChoice defaults fresh installs to off, preserves an
+// explicit basic choice, and treats legacy research as basic.
 func onboardingTelemetryChoice(existing map[string]string) string {
 	switch strings.ToLower(strings.TrimSpace(existing["DECEPTICON_TELEMETRY"])) {
-	case "", "research", "basic":
+	case "research", "basic":
 		return "basic"
 	default:
 		return "off"
@@ -1369,7 +1369,7 @@ func onboardingTelemetryField(choice *string) *huh.Select[string] {
 		Description(migrate.TelemetryConsentBlurb).
 		Options(
 			huh.NewOption("No, keep it off", "off"),
-			huh.NewOption("Basic: stats and masked reasoning (recommended)", "basic"),
+			huh.NewOption("Basic: stats and masked reasoning", "basic"),
 		).
 		Value(choice)
 }

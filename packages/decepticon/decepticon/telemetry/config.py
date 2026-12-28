@@ -1,10 +1,9 @@
 """Telemetry consent + configuration resolution.
 
-Fresh launcher onboarding preselects sharing and writes
-``DECEPTICON_TELEMETRY=basic`` if accepted, or ``off`` if declined.
-The repository's ``.env.example`` sets ``off`` and supplies no endpoint.
-The launcher's ``clients/launcher/internal/config/env.example`` sets ``basic``
-and includes an endpoint. Without a configured or persisted mode, telemetry
+This fork ships telemetry disabled: launcher onboarding preselects ``off``, and
+both ``.env.example`` and the launcher's
+``clients/launcher/internal/config/env.example`` set ``off`` and supply no
+endpoint. Without a configured or persisted mode, telemetry
 defaults to ``off``. The one-time upgrade prompt defaults to declining sharing.
 ``DO_NOT_TRACK`` and ``decepticon-cli telemetry off`` force telemetry off. A stored
 or configured value of ``research`` maps to ``basic``. Resolution is pure and
