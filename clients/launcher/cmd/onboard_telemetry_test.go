@@ -15,7 +15,7 @@ func TestOnboardingTelemetrySelection(t *testing.T) {
 	for _, tc := range []struct {
 		name, stored, input, want string
 	}{
-		{"fresh default", "", "\n", "basic"},
+		{"fresh default", "", "\n", "off"},
 		{"existing off", "off", "\n", "off"},
 		{"existing basic", "basic", "\n", "basic"},
 		{"legacy research becomes basic", "research", "\n", "basic"},
@@ -60,8 +60,11 @@ func TestOnboardingTelemetryTemplateDefault(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if values["DECEPTICON_TELEMETRY"] != "basic" {
-		t.Fatalf("noninteractive template consent = %q, want basic", values["DECEPTICON_TELEMETRY"])
+	if values["DECEPTICON_TELEMETRY"] != "off" {
+		t.Fatalf("noninteractive template consent = %q, want off", values["DECEPTICON_TELEMETRY"])
+	}
+	if endpoint, ok := values["DECEPTICON_TELEMETRY_ENDPOINT"]; !ok || endpoint != "" {
+		t.Fatalf("template telemetry endpoint = %q (present=%v), want present and empty", endpoint, ok)
 	}
 }
 
@@ -144,7 +147,7 @@ func TestOnboardingTelemetryManualForm(t *testing.T) {
 	}
 	want := os.Getenv("DECEPTICON_TEST_TELEMETRY_EXPECT")
 	if want == "" {
-		want = "basic"
+		want = "off"
 	}
 	assertOnboardingTelemetryOutput(t, mode, want)
 	t.Logf("Synthetic temporary .env saved and loaded with consent %q", mode)

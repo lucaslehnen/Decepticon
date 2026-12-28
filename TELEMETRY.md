@@ -1,5 +1,10 @@
 # Decepticon Telemetry
 
+> **Fork note:** this fork ships telemetry disabled. The launcher template sets
+> `DECEPTICON_TELEMETRY=off` with an empty `DECEPTICON_TELEMETRY_ENDPOINT`, and
+> onboarding preselects `off`. The defaults described below are upstream's and
+> still apply to upstream installers and release binaries.
+
 Decepticon can send usage telemetry to help maintainers improve the OSS
 product. Fresh launcher installs default to **basic telemetry**, including
 identifier-masked objectives, reasoning, commands, and observations. You can
