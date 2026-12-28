@@ -1,3 +1,57 @@
+# Read this first: personal fork
+
+This is a personal fork of [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon),
+kept for security study. The only functional change is that **telemetry is off by default**, with no
+endpoint configured. Everything after this section is the upstream README.
+
+## Do not use the installer
+
+Do not run `curl -fsSL https://decepticon.red/install | bash`, this repository's `scripts/install.sh`,
+or `decepticon update`. They download upstream release binaries, which have telemetry on by default.
+
+## Run it from source
+
+Use a disposable VM with 16 GB of RAM and 20 GB of free disk. Do not share host folders with it, and
+keep it off your home and work networks. The agent runs real offensive tools, and its scope checks are
+not a guaranteed network boundary.
+
+Requirements: Git, Make, Go 1.25.8+, and Docker with Compose v2.
+
+```bash
+git clone https://github.com/lucaslehnen/Decepticon.git
+cd Decepticon
+make dogfood
+```
+
+`make dogfood` builds the launcher and images from this checkout, then opens the setup wizard.
+
+1. At the telemetry step, keep **No, keep it off**.
+2. Use a dedicated API key with a spending limit, not a Claude or ChatGPT subscription login.
+3. After setup, add these lines to `.dogfood/.env` and run `make dogfood` again:
+
+   ```bash
+   # Ask for approval before high-impact actions (off by default)
+   DECEPTICON_HITL__ENABLED=1
+   # Hard cap per engagement, in USD (no cap by default)
+   DECEPTICON_BUDGET__ENGAGEMENT_USD=5
+   ```
+
+4. Confirm that telemetry is off:
+
+   ```bash
+   grep '^DECEPTICON_TELEMETRY' .dogfood/.env
+   # DECEPTICON_TELEMETRY=off
+   # DECEPTICON_TELEMETRY_ENDPOINT=
+   ```
+
+Only target labs you own, or systems you have written authorization to test.
+
+To study without running anything, start with the
+[skill guides](packages/decepticon/decepticon/skills/standard) and the
+[threat model](docs/security/decepticon-threat-model.md).
+
+---
+
 <a href="README.md">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Language-English-blue?style=for-the-badge&amp;labelColor=30363d"/>
@@ -179,6 +233,8 @@ The interactive preview below is a site preview. It is not the OSS installer, an
 ---
 
 ## Install
+
+> **Fork note:** these are the upstream instructions. For this fork, follow [Run it from source](#run-it-from-source).
 
 **Required:** [Docker](https://docs.docker.com/get-docker/) with Compose v2, running.
 
